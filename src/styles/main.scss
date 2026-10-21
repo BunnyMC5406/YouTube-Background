@@ -1,0 +1,9 @@
+@use "variables" as v;
+@use "header";
+@use "player";
+@use "sidebar";
+@use "videos";
+
+html.yt-future {
+  background: v.$background;
+}

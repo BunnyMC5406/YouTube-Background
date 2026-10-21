@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Futuristic YouTube Theme",
+  "author": "BunnyMC5406",
+  "version": "1.0.0",
+  "description": "This is an extention that enchances your youtube experience by making your youtube appear more futuristic.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com"
+      ],
+      "scss": [
+        "styles/youtube.css"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "assets": [
+        "assets/img.png"
+      ],
+    }
+  ]
+}
