@@ -1,23 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "Futuristic YouTube Theme",
+  "name": "YouTube Custom Background",
   "author": "BunnyMC5406",
   "version": "1.0.0",
-  "description": "This is an extention that enchances your youtube experience by making your youtube appear more futuristic.",
+  "description": "This is an extention that enchances your youtube experience by making your youtube background custom with a picture of your choice.",
+  "permissions": ["storage"],
   "content_scripts": [
     {
-      "matches": [
-        "https://www.youtube.com"
-      ],
-      "scss": [
-        "styles/youtube.css"
+      "matches": ["https://www.youtube.com/*"],
+      "css": [
+        "styles/main.css",
+        "styles/menu.css"
       ],
       "js": [
-        "dist/content.js"
+        "server/server.js"
       ],
-      "assets": [
-        "assets/img.png"
-      ],
+      "run_at": "document_idle"
     }
   ]
 }

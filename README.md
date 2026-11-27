@@ -1,5 +1,7 @@
-# FUTURISTIC YOUTUBE THEME
-## This is a chrome extension that changes the youtube style into something more realistic.
+# Custom YouTube Background Extension
 
-### How to use:
+### This was a project made personally for fun. I just want to show off what I can do for extensions.
 
+## STACK:
+
+`CSS/SCSS and JavaScript` was used in this project. Took about 3 hours total to complete.

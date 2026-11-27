@@ -1,24 +1,15 @@
 {
-  "name": "workspace",
+  "name": "youtube-custom-background",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "A Chrome extension for customizing YouTube backgrounds.",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "check": "node --check server/server.js",
+    "build:css": "sass src/styles:dist/styles --no-source-map",
+    "watch:css": "sass --watch src/styles:dist/styles --no-source-map",
+    "build": "bash build.sh"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "devDependencies": {
-    "@types/chrome": "^0.3.0",
-    "sass": "^1.104.1",
-    "typescript": "^7.0.2"
-  }
-  "scripts": {
-    "build:ts": "tsc",
-    "build:sass": "sass src/styles/main.scss dist/youtube.css --no-source-map",
-    "build": "npm run build:ts && npm run build:sass",
-    "watch:ts": "tsc --watch",
-    "watch:sass": "sass --watch src/styles/main.scss:dist/youtube.css"
+    "sass": "^1.108.2"
   }
 }

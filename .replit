@@ -1,3 +1,17 @@
-modules = ["nodejs-20"]
+entrypoint = "server/server.js"
+modules = ["nodejs-22", "python-3.11"]
 
-nix.packages = []
+run = "node --check server/server.js && python3 -m json.tool manifest.json > /dev/null && echo 'Extension validated successfully'"
+
+[workflows]
+
+[[workflows.workflow]]
+name = "start"
+mode = "sequential"
+author = 28386967
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node --check server/server.js && python3 -m json.tool manifest.json > /dev/null && echo \"Extension validated successfully\""
+
+[nix]

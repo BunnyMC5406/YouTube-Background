@@ -1,0 +1,189 @@
+function injectButton(){
+  // This will help to prevent duped buttons
+  if (document.getElementById("custom-bg-btn")) return;
+
+  // We want to match with youtube's css classes so we will use ytd.
+  const uploadButton = document.querySelector(
+    "ytd-masthead #buttons ytd-button-render#create-button, " +
+    "ytd-masthead #buttons ytd-topbar-menu-render#create-button, " +
+    "ytd-masthead #buttons #create-button"
+  );
+  const container = document.querySelector(
+    "ytd-masthead #buttons"
+  );
+
+  if (!container) return;
+
+  const button = document.createElement("button");
+
+  button.id = "custom-bg-button";
+  button.textContent = "Custom Background";
+  button.addEventListener("click", openModal);
+
+  if (uploadButton){
+    uploadButton.before(button)
+  } else {
+    container.prepend(button)
+  }
+}
+
+// == MODAL == \\
+function openModal(){
+  if (document.getElementById("custom-bag-modal")) return;
+
+  const modal = document.createElement("div");
+  modal.id = "custom-bg-modal";
+  
+  modal.innerHTML = `
+  <div class="custom-bg-content">
+    <h2>Custom Background</h2>
+    <p>Personalize your YouTube experience.</p>
+
+    <label>Image URL</label>
+
+    <input type="url" id="custom-bg-url" placeholder="Enter an image URL"/>
+
+    <label>Or upload an image</label>
+
+    <input type="file" id="custom-bg-file" accept="image/png,image/jpeg,image/webp"/>
+    <p id="custom-bg-error"></p>
+
+    <div class="custom-bg-actions">
+      <button id="custom-bg-reset">Reset</button>
+      <button id="custom-bg-close">Cancel</button>
+      <button id="custom-bg-apply">Apply</button>
+    </div>
+  </div>
+  `;
+  document.body.appendChild(modal);
+
+  document.getElementById("custom-bg-close").onclick = () => {
+    modal.remove();
+  };
+  document.getElementById("custom-bg-apply").onclick = async () => {
+    const url = document.getElementById("custom-bg-url").value.trim();
+    const file = document.getElementById("custom-bg-file").files[0];
+    const error = document.getElementById("custom-bg-error");
+
+    try{
+      let background;
+
+      if (file){
+        if(file.size < 5 * 1024 * 1024){
+          throw new Error("Image must be under 5 MB.")
+        }
+        background = await readImage(file)
+      } else if (url){
+        const parsed = new URL(url);
+
+        if (parsed.protocol !== "https:"){
+          throw new Error("HTTPS image URL's are only valid.")
+        }
+        background = parsed.href;
+      } else {
+        throw new Error("Please select an image.");
+      }
+
+      await validateImage(background);
+      await setBackground(background);
+
+      modal.remove();
+    } catch (err) {
+      error.textContent = err.message;
+    }
+  };
+
+  document.getElementById("custom-bg-reset").onclick = async () => {
+    await chrome.storage.local.remove("background");
+
+    document.documentElement.classList.remove("custom-bg-active");
+    document.documentElement.style.removeProperty("--custom-bg-image");
+
+    modal.remove();
+  };
+}
+
+function readImage(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Unable to read image."));
+
+    reader.readAsDataURL(file);
+  });
+}
+
+function validateImage(){
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+
+    image.onload = resolve;
+
+    image.onerror = () => {
+      reject(new Error("Unable to load image."));
+    };
+
+    image.src = source;
+  });
+}
+
+async function setBackground(image){
+  await chrome.storage.local.set({
+    background: image
+  });
+  applyBackground(image);
+}
+
+function applyBackground(image){
+  document.documentElement.style.setProperty(
+    "--custom-bg-image",
+    `url(${JSON.stringify(image)})`
+  );
+  document.documentElement.classList.add("custom-bg-active");
+}
+
+async function loadBackground(){
+  const result = await chrome.storage.local.get("background");
+
+  if (result.background){
+    applyBackground(result.background);
+  }
+}
+
+//
+// THIS PART OF THE CODE WILL HANDLE YOUTUBE'S DYNAMIC NAVIGATION
+//
+// DO NOT EDIT
+//
+
+injectButton();
+loadBackground();
+
+// This will detect changes to YouTube's HTML
+const observer = new MutationObserver(() => {
+  injectButton();
+});
+
+observer.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+document.addEventListener("yt-nav-finish", () => {
+  injectButton();
+});
+
+// This part is important because this will sync the background across YouTube's tabs
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local" || !changes.background) return;
+
+  const image = changes.background.newValue;
+
+  if (image){
+    applyBackground(image);
+  } else {
+    document.documentElement.classList.remove("custom-ng-active");
+    document.documentElement.style.removeProperty("--custom-bg-image");
+  }
+});

@@ -1,9 +1,68 @@
-@use "variables" as v;
-@use "header";
-@use "player";
-@use "sidebar";
-@use "videos";
+@use "menu" as v;
 
-html.yt-future {
-  background: v.$background;
+#custom-bg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  background: var(--yt-spec-badge-chip-background, #272727);
+  color: var(--yt-spec-text-primary, white);
+
+  border: none;
+  border-radius: 20px;
+
+  height: 36px;
+  padding: 0 16px;
+  margin-right: 8px;
+
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#custom-bg-btn:hover {
+  background: var(--yt-spec-button-chip-background-hover, #3f3f3f);
+}
+
+html.custom-bg-active body {
+  background-image:
+      linear-gradient(
+          rgba(0, 0, 0, 0.35),
+          rgba(0, 0, 0, 0.35)
+      ),
+      var(--custom-bg-image) !important;
+
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html.custom-bg-active ytd-app,
+html.custom-bg-active #content.ytd-app,
+html.custom-bg-active ytd-browse,
+html.custom-bg-active ytd-watch-flexy,
+html.custom-bg-active ytd-search,
+html.custom-bg-active ytd-page-manager,
+html.custom-bg-active ytd-rich-grid-renderer {
+  background: transparent !important;
+}
+
+html.custom-bg-active ytd-masthead {
+  background: rgba(15, 15, 15, 0.75) !important;
+  backdrop-filter: blur(12px);
+}
+
+html.custom-bg-active ytd-masthead #background {
+  background: transparent !important;
+}
+
+html.custom-bg-active #guide-content {
+  background: rgba(15, 15, 15, 0.75) !important;
+  backdrop-filter: blur(12px);
 }
