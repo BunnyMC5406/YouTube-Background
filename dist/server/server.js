@@ -1,6 +1,5 @@
 function injectButton(){
-  // This will help to prevent duped buttons
-  if (document.getElementById("custom-bg-btn")) return;
+  if (document.getElementById("custom-bg-button")) return;
 
   // We want to match with youtube's css classes so we will use ytd.
   const uploadButton = document.querySelector(
@@ -29,7 +28,7 @@ function injectButton(){
 
 // == MODAL == \\
 function openModal(){
-  if (document.getElementById("custom-bag-modal")) return;
+  if (document.getElementById("custom-bg-modal")) return;
 
   const modal = document.createElement("div");
   modal.id = "custom-bg-modal";
@@ -69,7 +68,7 @@ function openModal(){
       let background;
 
       if (file){
-        if(file.size < 5 * 1024 * 1024){
+        if(file.size >= 5 * 1024 * 1024){
           throw new Error("Image must be under 5 MB.")
         }
         background = await readImage(file)
@@ -114,7 +113,7 @@ function readImage(file){
   });
 }
 
-function validateImage(){
+function validateImage(source){
   return new Promise((resolve, reject) => {
     const image = new Image();
 
@@ -151,28 +150,56 @@ async function loadBackground(){
   }
 }
 
-//
-// THIS PART OF THE CODE WILL HANDLE YOUTUBE'S DYNAMIC NAVIGATION
-//
-// DO NOT EDIT
-//
-
 injectButton();
 loadBackground();
 
-// This will detect changes to YouTube's HTML
-const observer = new MutationObserver(() => {
-  injectButton();
+let buttonInjectionScheduled = false;
+
+function scheduleButtonInjection(){
+  if (buttonInjectionScheduled) return;
+
+  buttonInjectionScheduled = true;
+  requestAnimationFrame(() => {
+    buttonInjectionScheduled = false;
+    injectButton();
+  });
+}
+
+function isExtensionElement(node){
+  return node.nodeType === Node.ELEMENT_NODE &&
+    (node.id === "custom-bg-button" || node.id === "custom-bg-modal");
+}
+
+function isMastheadElement(node){
+  if (node.nodeType !== Node.ELEMENT_NODE) return false;
+
+  return node.matches("ytd-masthead, ytd-masthead #buttons") ||
+    (node.matches("#masthead-container, #masthead") && node.querySelector("ytd-masthead"));
+}
+
+const observer = new MutationObserver((records) => {
+  const mastheadChanged = records.some((record) => {
+    const changedNodes = [...record.addedNodes, ...record.removedNodes];
+
+    if (record.removedNodes.some((node) => node.id === "custom-bg-button")) return true;
+
+    // Ignore the extension's own DOM updates to avoid observer feedback.
+    if (changedNodes.length && changedNodes.every(isExtensionElement)) return false;
+
+    const target = record.target.nodeType === Node.ELEMENT_NODE
+      ? record.target
+      : record.target.parentElement;
+
+    return Boolean(target?.closest("ytd-masthead #buttons")) ||
+      changedNodes.some((node) => !isExtensionElement(node) && isMastheadElement(node));
+  });
+
+  if (mastheadChanged) scheduleButtonInjection();
 });
 
-observer.observe(document.body, {
-  childList: true,
-  subtree: true
-});
+observer.observe(document.body, { childList: true, subtree: true });
 
-document.addEventListener("yt-nav-finish", () => {
-  injectButton();
-});
+document.addEventListener("yt-nav-finish", scheduleButtonInjection);
 
 // This part is important because this will sync the background across YouTube's tabs
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -183,7 +210,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (image){
     applyBackground(image);
   } else {
-    document.documentElement.classList.remove("custom-ng-active");
+    document.documentElement.classList.remove("custom-bg-active");
     document.documentElement.style.removeProperty("--custom-bg-image");
   }
 });

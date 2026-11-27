@@ -1,6 +1,6 @@
 @use "menu" as v;
 
-#custom-bg-btn {
+#custom-bg-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -25,7 +25,7 @@
   transition: background 0.2s ease;
 }
 
-#custom-bg-btn:hover {
+#custom-bg-button:hover {
   background: var(--yt-spec-button-chip-background-hover, #3f3f3f);
 }
 
