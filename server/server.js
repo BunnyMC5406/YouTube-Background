@@ -171,17 +171,14 @@ function isExtensionElement(node){
 }
 
 function isMastheadElement(node){
-  if (node.nodeType !== Node.ELEMENT_NODE) return false;
-
-  return node.matches("ytd-masthead, ytd-masthead #buttons") ||
-    (node.matches("#masthead-container, #masthead") && node.querySelector("ytd-masthead"));
+  return node.nodeType === Node.ELEMENT_NODE &&
+    (node.matches("ytd-masthead, ytd-masthead #buttons") ||
+      node.querySelector("ytd-masthead, ytd-masthead #buttons"));
 }
 
 const observer = new MutationObserver((records) => {
   const mastheadChanged = records.some((record) => {
     const changedNodes = [...record.addedNodes, ...record.removedNodes];
-
-    if (record.removedNodes.some((node) => node.id === "custom-bg-button")) return true;
 
     // Ignore the extension's own DOM updates to avoid observer feedback.
     if (changedNodes.length && changedNodes.every(isExtensionElement)) return false;
