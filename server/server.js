@@ -211,3 +211,29 @@ chrome.storage.onChanged.addListener((changes, area) => {
     document.documentElement.style.removeProperty("--custom-bg-image");
   }
 });
+
+// MESSAGE LOG \\
+
+function extensionMessage() {
+  console.log(
+    "%cYouTube Background",
+    [
+      "font-size: 72px",
+      "font-weight: 700",
+      "color: #eb2c26",
+      "text-shadow: -2px -3px 0 #e65550, 3px -3px 0 #e65550, -3px 3px 0 #4c1d95, 3px 3px 0 #e65550",
+      "display: block",
+      "padding: 12px 0",
+    ].join(";")
+  );
+  console.log(
+      "%cYouTube Background is a YouTube extension that allows you to set any image as your background here on YouTube.",
+      "font-size: 16px; font-family: monospace;"
+  );
+  console.log(
+      "%cThis was made by a solo developer over at Minehigh Studios. Make sure to check out more of our work ↪ https://minehigh.com/",
+    "font-size: 16px; font-family: monospace;"
+  );
+}
+
+extensionMessage();

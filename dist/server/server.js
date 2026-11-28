@@ -171,17 +171,14 @@ function isExtensionElement(node){
 }
 
 function isMastheadElement(node){
-  if (node.nodeType !== Node.ELEMENT_NODE) return false;
-
-  return node.matches("ytd-masthead, ytd-masthead #buttons") ||
-    (node.matches("#masthead-container, #masthead") && node.querySelector("ytd-masthead"));
+  return node.nodeType === Node.ELEMENT_NODE &&
+    (node.matches("ytd-masthead, ytd-masthead #buttons") ||
+      node.querySelector("ytd-masthead, ytd-masthead #buttons"));
 }
 
 const observer = new MutationObserver((records) => {
   const mastheadChanged = records.some((record) => {
     const changedNodes = [...record.addedNodes, ...record.removedNodes];
-
-    if (record.removedNodes.some((node) => node.id === "custom-bg-button")) return true;
 
     // Ignore the extension's own DOM updates to avoid observer feedback.
     if (changedNodes.length && changedNodes.every(isExtensionElement)) return false;
@@ -214,3 +211,29 @@ chrome.storage.onChanged.addListener((changes, area) => {
     document.documentElement.style.removeProperty("--custom-bg-image");
   }
 });
+
+// MESSAGE LOG \\
+
+function extensionMessage() {
+  console.log(
+    "%cYouTube Background",
+    [
+      "font-size: 72px",
+      "font-weight: 700",
+      "color: #eb2c26",
+      "text-shadow: -2px -3px 0 #e65550, 3px -3px 0 #e65550, -3px 3px 0 #4c1d95, 3px 3px 0 #e65550",
+      "display: block",
+      "padding: 12px 0",
+    ].join(";")
+  );
+  console.log(
+      "%cYouTube Background is a YouTube extension that allows you to set any image as your background here on YouTube.",
+      "font-size: 16px; font-family: monospace;"
+  );
+  console.log(
+      "%cThis was made by a solo developer over at Minehigh Studios. Make sure to check out more of our work ↪ https://minehigh.com/",
+    "font-size: 16px; font-family: monospace;"
+  );
+}
+
+extensionMessage();

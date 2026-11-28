@@ -113,12 +113,43 @@
   background: var(--yt-spec-button-chip-background-hover, #3f3f3f);
 }
 
-html.custom-bg-active body {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), var(--custom-bg-image) !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
+html.custom-bg-active {
+  background: var(--custom-bg-image) center/cover no-repeat fixed !important;
+}
+html.custom-bg-active body,
+html.custom-bg-active ytd-app,
+html.custom-bg-active ytd-page-manager,
+html.custom-bg-active #content.ytd-app,
+html.custom-bg-active ytd-browse,
+html.custom-bg-active ytd-watch-flexy,
+html.custom-bg-active ytd-search,
+html.custom-bg-active ytd-rich-grid-renderer,
+html.custom-bg-active ytd-section-list-renderer {
+  background: transparent !important;
+}
+html.custom-bg-active ytd-masthead,
+html.custom-bg-active ytd-masthead #background,
+html.custom-bg-active ytd-masthead #container {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+html.custom-bg-active #frosted-glass {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+html.custom-bg-active #guide,
+html.custom-bg-active #guide-inner-content,
+html.custom-bg-active #guide-content,
+html.custom-bg-active #guide-wrapper,
+html.custom-bg-active ytd-guide-renderer,
+html.custom-bg-active ytd-mini-guide-renderer,
+html.custom-bg-active ytd-mini-guide-entry-renderer,
+html.custom-bg-active tp-yt-app-drawer {
+  background: transparent !important;
+}
+html.custom-bg-active tp-yt-app-drawer {
+  --app-drawer-content-container-background-color: transparent;
 }
 
 html.custom-bg-active ytd-app,
@@ -143,4 +174,76 @@ html.custom-bg-active ytd-masthead #background {
 html.custom-bg-active #guide-content {
   background: rgba(15, 15, 15, 0.75) !important;
   backdrop-filter: blur(12px);
+}
+
+html.custom-bg-active {
+  --glass-background: rgba(255, 255, 255, 0.18);
+  --glass-blur: 20px;
+}
+html.custom-bg-active ytd-masthead {
+  background: transparent !important;
+}
+html.custom-bg-active ytd-masthead #background {
+  background: var(--glass-background) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+}
+html.custom-bg-active ytd-masthead #container {
+  background: transparent !important;
+}
+html.custom-bg-active #guide-content,
+html.custom-bg-active ytd-mini-guide-renderer {
+  background: var(--glass-background) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+}
+html.custom-bg-active ytd-feed-filter-chip-bar-renderer {
+  background: transparent !important;
+}
+html.custom-bg-active ytd-feed-filter-chip-bar-renderer #chips-wrapper {
+  background: var(--glass-background) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+}
+html.custom-bg-active ytd-feed-filter-chip-bar-renderer #left-arrow,
+html.custom-bg-active ytd-feed-filter-chip-bar-renderer #right-arrow {
+  background: transparent !important;
+}
+
+ytd-playlist-panel-renderer {
+  background: var(--glass-background) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  border-radius: 12px;
+}
+ytd-playlist-panel-renderer #container,
+ytd-playlist-panel-renderer #header,
+ytd-playlist-panel-renderer #items,
+ytd-playlist-panel-renderer #playlist-items {
+  background: transparent !important;
+}
+
+ytd-comments {
+  background: var(--glass-background) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  border-radius: 12px;
+  padding: 16px;
+}
+ytd-comments ytd-comment-thread-renderer,
+ytd-comments ytd-comments-header-renderer {
+  background: transparent !important;
+}
+
+#related {
+  background: var(--glass-background) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  border-radius: 12px;
+  padding: 12px;
+}
+#related ytd-watch-next-secondary-results-renderer,
+#related ytd-compact-video-renderer {
+  background: transparent !important;
+}
+
+ytd-playlist-panel-video-renderer {
+  background: transparent !important;
+}
+ytd-playlist-panel-video-renderer[selected], ytd-playlist-panel-video-renderer:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
 }
