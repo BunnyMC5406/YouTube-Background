@@ -1,0 +1,96 @@
+#custom-bg-modal {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(5px);
+
+  z-index: 999999;
+
+}
+
+.custom-bg-content {
+  width: 420px;
+  max-width: calc(100vw - 64px);
+  padding: 24px;
+  background: #212121;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 16px;
+  font-family: Roboto, Arial, sans-serif;
+  animation: custom-bg-appear 0.2s ease;
+}
+
+.custom-bg-content h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.custom-bg-content p {
+  font-size: 14px;
+  color: #aaaaaa;
+  margin-bottom: 20px;
+}
+
+.custom-bg-content label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.custom-bg-content input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  background: #121212;
+  color: white;
+  border: 1px solid #444444;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.custom-bg-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.custom-bg-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #383838;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+#custom-bg-apply {
+  background: #3ea6ff;
+  color: #0f0f0f;
+}
+
+#custom-bg-apply:hover {
+  background: #65b8ff;
+}
+
+#custom-bg-error {
+  color: #ff5555;
+}
+
+@keyframes custom-bg-appear {
+  from {
+      opacity: 0;
+      transform: scale(0.95);
+  }
+
+  to {
+      opacity: 1;
+      transform: scale(1);
+  }
+}

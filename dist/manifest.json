@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Custom Background",
+  "author": "BunnyMC5406",
+  "version": "1.0.0",
+  "description": "This is an extention that enhances your youtube experience by making your youtube background custom with a picture of your choice.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "./assets/logo.png",
+    "32": "./assets/logo.png",
+    "48": "./assets/logo.png",
+    "128": "./assets/logo.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": [
+        "styles/main.css",
+        "styles/menu.css"
+      ],
+      "js": [
+        "server/server.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

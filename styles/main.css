@@ -1,0 +1,146 @@
+#custom-bg-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(51, 51, 51, 0.65);
+  backdrop-filter: blur(5px);
+  z-index: 999999;
+}
+
+.custom-bg-content {
+  width: 420px;
+  max-width: calc(100vw - 64px);
+  padding: 24px;
+  background: #ffffff;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 16px;
+  font-family: Roboto, Arial, sans-serif;
+  animation: custom-bg-appear 0.2s ease;
+}
+
+.custom-bg-content h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.custom-bg-content p {
+  font-size: 14px;
+  color: #aaaaaa;
+  margin-bottom: 20px;
+}
+
+.custom-bg-content label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.custom-bg-content input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  background: #cccccc;
+  color: white;
+  border: 1px solid #444444;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.custom-bg-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.custom-bg-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #c7c7c7;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+#custom-bg-apply {
+  background: #3ea6ff;
+  color: #0f0f0f;
+}
+
+#custom-bg-apply:hover {
+  background: #65b8ff;
+}
+
+#custom-bg-error {
+  color: #ff5555;
+}
+
+@keyframes custom-bg-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+#custom-bg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--yt-spec-badge-chip-background, #272727);
+  color: var(--yt-spec-text-primary, white);
+  border: none;
+  border-radius: 20px;
+  height: 36px;
+  padding: 0 16px;
+  margin-right: 8px;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#custom-bg-button:hover {
+  background: var(--yt-spec-button-chip-background-hover, #3f3f3f);
+}
+
+html.custom-bg-active body {
+  background-image: linear-gradient(rgb(201, 201, 201, 0.35), rgb(199, 199, 199, 0.35)), var(--custom-bg-image) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html.custom-bg-active ytd-app,
+html.custom-bg-active #content.ytd-app,
+html.custom-bg-active ytd-browse,
+html.custom-bg-active ytd-watch-flexy,
+html.custom-bg-active ytd-search,
+html.custom-bg-active ytd-page-manager,
+html.custom-bg-active ytd-rich-grid-renderer {
+  background: transparent !important;
+}
+
+html.custom-bg-active ytd-masthead {
+  background: rgb(245, 245, 245, 0.75) !important;
+  backdrop-filter: blur(12px);
+}
+
+html.custom-bg-active ytd-masthead #background {
+  background: transparent !important;
+}
+
+html.custom-bg-active #guide-content {
+  background: rgb(237, 237, 237, 0.75) !important;
+  backdrop-filter: blur(12px);
+}

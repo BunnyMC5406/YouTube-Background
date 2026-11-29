@@ -1,0 +1,15 @@
+{
+  "name": "youtube-custom-background",
+  "version": "1.0.0",
+  "description": "A Chrome extension for customizing YouTube backgrounds.",
+  "private": true,
+  "scripts": {
+    "check": "node --check server/server.js",
+    "build:css": "sass src/styles:dist/styles --no-source-map",
+    "watch:css": "sass --watch src/styles:dist/styles --no-source-map",
+    "build": "bash build.sh"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}
