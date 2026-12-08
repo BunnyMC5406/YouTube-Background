@@ -6,10 +6,10 @@
   "description": "A simple Chrome extension that lets you customize your YouTube background with an image of your choice.",
   "permissions": ["storage"],
   "icons": {
-    "16": "./assets/logo.png",
-    "32": "./assets/logo.png",
-    "48": "./assets/logo.png",
-    "128": "./assets/logo.png"
+    "16": "assets/logo.png",
+    "32": "assets/logo.png",
+    "48": "assets/logo.png",
+    "128": "assets/logo.png"
   },
   "content_scripts": [
     {
